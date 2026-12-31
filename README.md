@@ -4,6 +4,13 @@ A sample setup that makes rqlite redundant across several VPSes, starting from a
 host and adding hosts later. Each host runs the app (behind DNS round robin), an
 authoritative DNS server and rqlite. One host can carry several apps and several clusters.
 
+> **TODO: replace Ed25519** (noted 2026-12). According to the
+> [joint statement of NSA, CISA, NIST and others](https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography)
+> of 2026-12-30 and [NIST's new schedule](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition),
+> Ed25519 is deprecated, and is to be disallowed after 2027. The per-host keys of `rqrelay` use it,
+> so they have to move to another algorithm. As of 2026-12 we see no problem in using it:
+> no practical attack has been published that we know of.
+
 > **Status**: this setup was tested on 3 VPSes. Everything starts through systemd.
 > Example values: IPs are `192.0.2.x` (documentation addresses), the domain is `example.org`,
 > the hosts are `host1`–`host3`. Replace them with your own. Some scripts are marked
